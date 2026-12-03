@@ -1,0 +1,14 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 9
+    paths:
+        - src
+        - config
+        - database
+
+    ignoreErrors:
+        # Apps use it on their user model; the tests' fixture user uses it too.
+        - identifier: trait.unused
+          path: src/Concerns/BroadcastsAsParticipant.php
